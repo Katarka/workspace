@@ -1,97 +1,189 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
-
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
-    </script>
-  </head>
-  <body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ломбард «Невская проба» — Займы под залог в Санкт-Петербурге</title>
+    <meta name="description" content="Ломбард «Невская проба» в Санкт-Петербурге. Займы под залог золота, серебра, часов и техники. Выгодные условия, быстрые выплаты.">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">НП</div>
+                <div class="logo-text">
+                    <h1>Невская проба</h1>
+                    <span>Ломбард в Санкт-Петербурге</span>
+                </div>
+            </a>
+            <div class="header-contacts">
+                <a href="tel:+78121234567" class="header-phone">+7 (812) 123-45-67</a>
+                <a href="/calculator.html" class="header-btn">Рассчитать займ</a>
+            </div>
+            <button class="menu-toggle" onclick="document.querySelector('.nav-list').classList.toggle('active')">☰</button>
+        </div>
+        <nav class="nav">
+            <div class="nav-container">
+                <ul class="nav-list">
+                    <li><a href="/index.html" class="active">Главная</a></li>
+                    <li><a href="/services.html">Услуги</a></li>
+                    <li><a href="/calculator.html">Калькулятор</a></li>
+                    <li><a href="/tariffs.html">Тарифы</a></li>
+                    <li><a href="/how.html">Как получить займ</a></li>
+                    <li><a href="/offices.html">Отделения</a></li>
+                    <li><a href="/faq.html">Вопросы и ответы</a></li>
+                    <li><a href="/reviews.html">Отзывы</a></li>
+                    <li><a href="/contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+        <!-- Hero -->
+        <section class="hero">
+            <h2>Займы под залог ценностей<br>в Санкт-Петербурге</h2>
+            <p>Получите деньги быстро и на выгодных условиях. Золото, серебро, часы, техника — принимаем всё. Работаем с 2005 года.</p>
+            <a href="/calculator.html" class="hero-btn">Рассчитать сумму займа →</a>
+        </section>
+
+        <!-- Advantages -->
+        <section>
+            <h2 class="section-title center">Почему выбирают нас</h2>
+            <p class="section-subtitle" style="text-align:center;">Более 20 лет опыта и тысячи довольных клиентов</p>
+            <div class="advantages">
+                <div class="advantage-item">
+                    <div class="icon">💰</div>
+                    <h4>Выгодные ставки</h4>
+                    <p>Процентная ставка от 0,5% в день. Без скрытых комиссий.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="icon">⚡</div>
+                    <h4>Быстрое оформление</h4>
+                    <p>Весь процесс занимает не более 15 минут. Деньги сразу на руки.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="icon">🔒</div>
+                    <h4>Безопасное хранение</h4>
+                    <p>Ваши ценности хранятся в сейфах с многоуровневой защитой.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="icon">📋</div>
+                    <h4>Прозрачные условия</h4>
+                    <p>Все условия фиксируются в договоре. Никаких сюрпризов.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section>
+            <h2 class="section-title">Наши услуги</h2>
+            <p class="section-subtitle">Принимаем различные ценности в качестве залога</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🥇</div>
+                    <h3>Займ под залог золота</h3>
+                    <p>Ювелирные изделия, слитки, монеты из золота любой пробы. Оценка бесплатно.</p>
+                    <a href="/gold.html" class="card-link">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥈</div>
+                    <h3>Займ под залог серебра</h3>
+                    <p>Столовое серебро, ювелирные изделия, антиквариат. Высокая оценка.</p>
+                    <a href="/silver.html" class="card-link">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⌚</div>
+                    <h3>Займ под залог часов</h3>
+                    <p>Швейцарские и японские часы. Работаем с ведущими брендами.</p>
+                    <a href="/watch.html" class="card-link">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Займ под залог техники</h3>
+                    <p>Ноутбуки, смартфоны, планшеты, фотоаппараты и другая техника.</p>
+                    <a href="/tech.html" class="card-link">Подробнее →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section>
+            <h2 class="section-title center">Как получить займ</h2>
+            <p class="section-subtitle" style="text-align:center;">Всего 4 простых шага</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Приходите в отделение</h4>
+                    <p>Возьмите с собой паспорт и предмет залога</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Оценка</h4>
+                    <p>Наш эксперт бесплатно оценит вашу ценность</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Договор</h4>
+                    <p>Оформляем договор займа за 5 минут</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Получите деньги</h4>
+                    <p>Получите наличные сразу на руки</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="hero" style="text-align:center;">
+            <h2>Нужны деньги прямо сейчас?</h2>
+            <p style="margin:0 auto 30px;">Приходите в любое из наших отделений в Санкт-Петербурге. Работаем без выходных.</p>
+            <a href="/offices.html" class="hero-btn">Найти ближайшее отделение →</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Невская проба</h4>
+                <p>Ломбард в Санкт-Петербурге с 2005 года. Займы под залог золота, серебра, часов и техники на выгодных условиях.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <a href="/gold.html">Займ под залог золота</a>
+                <a href="/silver.html">Займ под залог серебра</a>
+                <a href="/watch.html">Займ под залог часов</a>
+                <a href="/tech.html">Займ под залог техники</a>
+            </div>
+            <div class="footer-col">
+                <h4>Информация</h4>
+                <a href="/tariffs.html">Тарифы и условия</a>
+                <a href="/how.html">Как получить займ</a>
+                <a href="/faq.html">Вопросы и ответы</a>
+                <a href="/reviews.html">Отзывы</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>📞 +7 (812) 123-45-67</p>
+                <p>📍 Лиговский пр., 47</p>
+                <p>📍 пр. Просвещения, 33</p>
+                <p>🕐 Ежедневно 9:00 — 21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Ломбард «Невская проба». Все права защищены.</p>
+            <div>
+                <a href="/privacy.html" style="display:inline; margin-right:16px;">Политика конфиденциальности</a>
+                <a href="/legal.html" style="display:inline;">Правовая информация</a>
+            </div>
+        </div>
+    </footer>
+</body>
 </html>
